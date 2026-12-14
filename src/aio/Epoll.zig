@@ -9,7 +9,7 @@ jobs: pool.Pool(Job),
 pub fn init(gpa: mem.Allocator, options: AsyncIO.Options) !Epoll {
     const size = options.initial_task_size + 1;
 
-    const epoll_fd = try syscall.epoll_create1(linux.EPOLL.CLOEXEC);
+    const epoll_fd: posix.fd_t = try syscall.epoll_create1(linux.EPOLL.CLOEXEC);
     errdefer syscall.close(epoll_fd);
     debug.assert(epoll_fd > -1);
 
