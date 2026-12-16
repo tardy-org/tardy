@@ -20,9 +20,9 @@ pub fn ZeroCopy(comptime T: type) type {
             return zc.list.items.len;
         }
 
-        pub fn subslice(zc: *const ZeroCopy_t, options: SubsliceOptions) []const T {
-            const start: usize = options.start orelse 0;
-            const end: usize = options.end orelse zc.list.items.len;
+        pub fn subslice(zc: *const ZeroCopy_t, slice: Slice) []const T {
+            const start: usize = slice.start orelse 0;
+            const end: usize = slice.end orelse zc.list.items.len;
             debug.assert(start <= end);
             debug.assert(end <= zc.list.items.len);
 
@@ -80,7 +80,7 @@ pub fn ZeroCopy(comptime T: type) type {
     };
 }
 
-const SubsliceOptions = struct {
+const Slice = struct {
     start: ?usize = null,
     end: ?usize = null,
 };
@@ -119,7 +119,7 @@ test "ZeroCopy: Growth" {
     try testing.expectEqualSlices(
         u8,
         large_data[0..],
-        zc.slice(),
+        zc.subslice(.{}),
     );
 }
 
@@ -147,7 +147,7 @@ test "ZeroCopy: Multiple Writes" {
         try testing.expectEqualSlices(
             u8,
             "Hello, World!",
-            zc.slice(),
+            zc.subslice(.{}),
         );
     }
 
@@ -165,7 +165,7 @@ test "ZeroCopy: Multiple Writes" {
         try testing.expectEqualSlices(
             u8,
             "World! World!",
-            zc.slice(),
+            zc.subslice(.{}),
         );
     }
 }
