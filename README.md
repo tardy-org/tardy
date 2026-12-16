@@ -18,7 +18,7 @@ tardy is a thread-local, I/O driven runtime for Zig, providing the core implemen
 
 ## Installing
 
-Main line Compatible Zig Version: `0.18.0-dev.1180+2e9bb03df`
+Main line Compatible Zig Version: `0.18.0-dev.1825+77d07efe4`
 
 ```elvish
 zig fetch --save 'git+https://github.com/tardy-org/tardy?ref=main#commit_hash'
@@ -26,9 +26,9 @@ zig fetch --save 'git+https://github.com/tardy-org/tardy?ref=main#commit_hash'
 
 **Else**
 
-Latest Release: `0.3.3` support stable Zig Version `0.17.0`
+Latest Release: `0.3.4` support stable Zig Version `0.17.1`
 ```elvish
-zig fetch --save git+https://github.com/tardy-org/tardy#v0.3.3
+zig fetch --save git+https://github.com/tardy-org/tardy#v0.3.4
 ```
 
 You can then add the dependency in your `build.zig` file:

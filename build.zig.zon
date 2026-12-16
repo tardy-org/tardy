@@ -1,8 +1,8 @@
 .{
     .name = .tardy,
     .fingerprint = 0x36d7fa71822bdceb,
-    .version = "0.3.3",
-    .minimum_zig_version = "0.17.0",
+    .version = "0.3.4",
+    .minimum_zig_version = "0.17.1",
     .dependencies = .{},
     .paths = .{
         "README.md",
