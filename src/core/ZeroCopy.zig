@@ -16,15 +16,11 @@ pub fn ZeroCopy(comptime T: type) type {
             zc.list.deinit(gpa);
         }
 
-        pub fn slice(zc: *const ZeroCopy_t) []T {
-            return zc.list.items[0..];
-        }
-
         pub fn len(zc: *const ZeroCopy_t) usize {
             return zc.list.items.len;
         }
 
-        pub fn subslice(zc: *const ZeroCopy_t, options: SubsliceOptions) []T {
+        pub fn subslice(zc: *const ZeroCopy_t, options: SubsliceOptions) []const T {
             const start: usize = options.start orelse 0;
             const end: usize = options.end orelse zc.list.items.len;
             debug.assert(start <= end);
