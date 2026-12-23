@@ -242,6 +242,8 @@ const aarch64General = struct {
             fn swap() callconv(.naked) void {
                 // TODO: allowzero for sp and check if 0x0 so I can skip part
                 // of the asm dance
+                if (builtin.os.tag == .windows and cfiEnabled())
+                    asm volatile (".cfi_startproc");
                 asm volatile (
                     \\ # store non-volatile state of current Fibre to its stack
                     \\ stp fp, lr, [sp, #-20*8]!
@@ -299,6 +301,8 @@ const aarch64General = struct {
                     \\
                     \\ ret x9
                 );
+                if (builtin.os.tag == .windows and cfiEnabled())
+                    asm volatile (".cfi_endproc");
             }
         };
 
