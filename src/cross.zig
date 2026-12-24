@@ -4,17 +4,17 @@
 //TODO: move all fns and modules here to appropriate modules
 
 /// Get the `fd_t` for `stdin`.
-pub fn get_std_in() std.posix.fd_t {
+pub fn get_std_in() File.Handle {
     return File.stdin().handle;
 }
 
 /// Get the `fd_t` for `stdout`.
-pub fn get_std_out() std.posix.fd_t {
+pub fn get_std_out() File.Handle {
     return File.stdout().handle;
 }
 
 /// Get the `fd_t` for `stderr`.
-pub fn get_std_err() std.posix.fd_t {
+pub fn get_std_err() File.Handle {
     return File.stderr().handle;
 }
 
