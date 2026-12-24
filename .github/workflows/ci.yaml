@@ -21,7 +21,7 @@ concurrency:
 jobs:
   unit-tests:
     name: Build and Unit Tests
-    runs-on: ubuntu-latest
+    runs-on: [ubuntu-latest, ubuntu-26.04-arm, macos-latest, macos-26-intel, windows-latest, windows-11-arm]
     steps:
       - uses: actions/checkout@v6
       - uses: mlugg/setup-zig@v2
@@ -35,7 +35,7 @@ jobs:
   linux-pipeline:
     name: Linux Pipeline
     needs: unit-tests
-    runs-on: ubuntu-latest
+    runs-on: [ubuntu-latest, ubuntu-26.04-arm]
     strategy:
       matrix:
         async: [io_uring, epoll, poll]
@@ -54,7 +54,7 @@ jobs:
   macos-pipeline:
     name: macOS Pipeline
     needs: unit-tests
-    runs-on: macos-latest
+    runs-on: [macos-latest, macos-26-intel]
     strategy:
       matrix:
         async: [kqueue, poll]
@@ -73,7 +73,7 @@ jobs:
   windows-pipeline:
     name: Windows Pipeline
     needs: unit-tests
-    runs-on: windows-latest
+    runs-on: [windows-latest, windows-11-arm]
     steps:
       - uses: actions/checkout@v6
       - uses: mlugg/setup-zig@v2
