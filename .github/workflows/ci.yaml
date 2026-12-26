@@ -21,21 +21,21 @@ concurrency:
 jobs:
   unit-tests:
     name: Build and Unit Tests
-    runs-on: ubuntu-latest
+    runs-on: [ubuntu-latest, ubuntu-26.04-arm, macos-latest, macos-26-intel, windows-latest, windows-11-arm]
     steps:
       - uses: actions/checkout@v6
       - uses: mlugg/setup-zig@v2
         with:
           version: 0.18.0-dev.1180+2e9bb03df
       - name: Build Examples
-        run: zig build -Dexample=all
+        run: zig build -Dexample=all --summary all
       - name: Run unit tests
         run: zig build test --summary all
 
   linux-pipeline:
     name: Linux Pipeline
     needs: unit-tests
-    runs-on: ubuntu-latest
+    runs-on: [ubuntu-latest, ubuntu-26.04-arm]
     strategy:
       matrix:
         async: [io_uring, epoll, poll]
@@ -49,12 +49,12 @@ jobs:
         shell: bash
         run: echo "RANDOM_INT=$(shuf -i 1-9223372036854775807 -n 1)" >> $GITHUB_ENV
       - name: Run E2E tests with ${{ matrix.async }}
-        run: zig build -Dasync=${{ matrix.async }} test_e2e -- ${{ env.RANDOM_INT }}
+        run: zig build -Dasync=${{ matrix.async }} test_e2e --summary all -- ${{ env.RANDOM_INT }}
 
   macos-pipeline:
     name: macOS Pipeline
     needs: unit-tests
-    runs-on: macos-latest
+    runs-on: [macos-latest, macos-26-intel]
     strategy:
       matrix:
         async: [kqueue, poll]
@@ -68,12 +68,12 @@ jobs:
         shell: bash
         run: echo "RANDOM_INT=$((RANDOM + (RANDOM << 15) + (RANDOM << 30) + (RANDOM << 45)))" >> $GITHUB_ENV
       - name: Run E2E tests with ${{ matrix.async }}
-        run: zig build -Dasync=${{ matrix.async }} test_e2e -- ${{ env.RANDOM_INT }}
+        run: zig build -Dasync=${{ matrix.async }} test_e2e --summary all -- ${{ env.RANDOM_INT }}
 
   windows-pipeline:
     name: Windows Pipeline
     needs: unit-tests
-    runs-on: windows-latest
+    runs-on: [windows-latest, windows-11-arm]
     steps:
       - uses: actions/checkout@v6
       - uses: mlugg/setup-zig@v2
@@ -84,4 +84,4 @@ jobs:
         shell: pwsh
         run: echo "RANDOM_INT=$([long]::Parse([math]::Floor([decimal](Get-Random -Minimum 1 -Maximum 9223372036854775807)).ToString()))" >> $env:GITHUB_ENV
       - name: Run E2E tests with poll
-        run: zig build -Dasync=poll test_e2e -- ${{ env.RANDOM_INT }}
+        run: zig build -Dasync=poll test_e2e --summary all -- ${{ env.RANDOM_INT }}
