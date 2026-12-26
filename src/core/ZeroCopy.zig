@@ -20,9 +20,9 @@ pub fn ZeroCopy(comptime T: type) type {
             return zc.list.items.len;
         }
 
-        pub fn subslice(zc: *const ZeroCopy_t, slice: Slice) []const T {
-            const start: usize = slice.start orelse 0;
-            const end: usize = slice.end orelse zc.list.items.len;
+        pub fn slice(zc: *const ZeroCopy_t, index: Index) []T {
+            const start: usize = index.start orelse 0;
+            const end: usize = index.end orelse zc.list.items.len;
             debug.assert(start <= end);
             debug.assert(end <= zc.list.items.len);
 
@@ -55,6 +55,11 @@ pub fn ZeroCopy(comptime T: type) type {
             zc.list.items.len += length;
         }
 
+        pub fn mark_consumed(zc: *ZeroCopy_t, length: usize) void {
+            debug.assert(zc.list.items.len - length > 0);
+            zc.list.items.len -= length;
+        }
+
         pub fn shrink_retaining_capacity(zc: *ZeroCopy_t, new_size: usize) void {
             zc.list.shrinkRetainingCapacity(new_size);
         }
@@ -80,7 +85,7 @@ pub fn ZeroCopy(comptime T: type) type {
     };
 }
 
-const Slice = struct {
+const Index = struct {
     start: ?usize = null,
     end: ?usize = null,
 };
@@ -100,7 +105,7 @@ test "ZeroCopy: First" {
     try testing.expectEqualSlices(
         u8,
         garbage[0..],
-        zc.subslice(.{ .end = write_area.len }),
+        zc.slice(.{ .end = write_area.len }),
     );
 }
 
@@ -119,7 +124,7 @@ test "ZeroCopy: Growth" {
     try testing.expectEqualSlices(
         u8,
         large_data[0..],
-        zc.subslice(.{}),
+        zc.slice(.{}),
     );
 }
 
@@ -147,7 +152,7 @@ test "ZeroCopy: Multiple Writes" {
         try testing.expectEqualSlices(
             u8,
             "Hello, World!",
-            zc.subslice(.{}),
+            zc.slice(.{}),
         );
     }
 
@@ -165,7 +170,7 @@ test "ZeroCopy: Multiple Writes" {
         try testing.expectEqualSlices(
             u8,
             "World! World!",
-            zc.subslice(.{}),
+            zc.slice(.{}),
         );
     }
 }
